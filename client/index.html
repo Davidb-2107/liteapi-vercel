@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiteAPI Hotel Booking</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 LiteAPI Hotel Search</h1>
+            <p>Search and book hotels worldwide</p>
+        </header>
+
+        <div class="search-form">
+            <h2>Search Hotels</h2>
+            <form id="hotelSearchForm">
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city" value="Paris" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="countryCode">Country Code:</label>
+                    <input type="text" id="countryCode" name="countryCode" value="FR" required maxlength="2">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="checkin">Check-in:</label>
+                        <input type="date" id="checkin" name="checkin" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkout">Check-out:</label>
+                        <input type="date" id="checkout" name="checkout" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="adults">Number of Adults:</label>
+                    <input type="number" id="adults" name="adults" value="2" min="1" max="10" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Search Hotels</button>
+            </form>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Searching for hotels...</p>
+        </div>
+
+        <div id="results" class="results"></div>
+    </div>
+
+    <footer>
+        <p>Powered by <a href="https://liteapi.travel" target="_blank">LiteAPI</a></p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
