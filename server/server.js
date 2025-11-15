@@ -14,9 +14,12 @@ app.use(express.static(path.join(__dirname, "../client")));
 // Initialize LiteAPI SDK
 let sdk;
 try {
-  const LiteAPI = require("liteapi-node-sdk");
   const apiKey = process.env.PROD_API_KEY || process.env.SAND_API_KEY;
-  sdk = new LiteAPI(apiKey);
+  if (apiKey) {
+    sdk = require("liteapi-node-sdk")(apiKey);
+  } else {
+    console.warn("Warning: No API key found. SDK not initialized.");
+  }
 } catch (error) {
   console.error("Error initializing LiteAPI SDK:", error);
 }
