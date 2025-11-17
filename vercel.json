@@ -13,19 +13,31 @@
   "routes": [
     {
       "src": "/styles.css",
-      "dest": "client/styles.css"
+      "dest": "/client/styles.css"
     },
     {
       "src": "/app.js",
-      "dest": "client/app.js"
+      "dest": "/client/app.js"
     },
     {
       "src": "/api/(.*)",
-      "dest": "server/server.js"
+      "dest": "/server/server.js"
+    },
+    {
+      "src": "/search-hotels",
+      "dest": "/server/server.js"
+    },
+    {
+      "src": "/prebook",
+      "dest": "/server/server.js"
+    },
+    {
+      "src": "/book",
+      "dest": "/server/server.js"
     },
     {
       "src": "/(.*)",
-      "dest": "server/server.js"
+      "dest": "/server/server.js"
     }
   ]
 }
